@@ -161,10 +161,7 @@ window.addEventListener('pywebviewready', function() {
         if (mpdMaxSpan) mpdMaxSpan.textContent = max;
     };
 
-    const updateMpdCache = (recoilAiCount, thinkingCount) => {
-        if (recoilAiCount !== undefined) mpdCache['recoil-ai'] = recoilAiCount;
-        if (thinkingCount !== undefined) mpdCache['thinking'] = thinkingCount;
-    };
+
 
     const customSelect = document.getElementById('custom-ai-model-select');
     if (customSelect) {
@@ -545,7 +542,7 @@ window.addEventListener('pywebviewready', function() {
     };
 
     window.updateOnlineCount = (count) => {
-        const countElement = document.getElementById('online-count');
+        const countElement = document.getElementById('test');
         if (countElement) {
             countElement.textContent = count;
         }

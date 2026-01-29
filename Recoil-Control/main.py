@@ -39,6 +39,10 @@ __version__ = "3.0.0"
 
 NGROK_BASE_URL = "https://api.recoilcontrol.app"
 
+WINDOW_TITLE = "Bananna Scripts — Recoil Control 0.2 (bata)"
+
+
+
 KEY_MAP = {
     0x04: "MIDDLE BUTTON", 0x05: "SIDE BUTTON 1", 0x06: "SIDE BUTTON 2",
     0x08: "BACKSPACE", 0x09: "TAB", 0x0D: "ENTER", 0x10: "SHIFT", 0x11: "CONTROL",
@@ -229,7 +233,8 @@ class Api:
                         time.sleep(0.05)
 
                 threading.Thread(target=robust_apply).start()
-
+        def on_loaded():
+            remove_python_icon(WINDOW_TITLE)
             self.overlay_window.events.loaded += on_loaded
 
             if self._window:
@@ -1002,7 +1007,7 @@ def enable_dark_title_bar(window_title: str) -> bool:
 def set_titlebar_appearance(
     window_title: str,
     dark_mode: bool = True,
-    caption_color_rgb: tuple = (26, 26, 26),
+    caption_color_rgb: tuple = (100, 26, 26),
     text_color_rgb: tuple = (234, 234, 234),
     border_color_rgb: tuple = (58, 58, 58),
     backdrop: str = "mica",  
@@ -1136,7 +1141,7 @@ def remove_titlebar_icon(window_title: str) -> bool:
     except Exception:
         return False
 
-def set_transparent_titlebar_icon(window_title: str) -> bool:
+
     """Assign a fully transparent 1x1 icon to avoid the generic placeholder."""
     try:
         user32 = ctypes.windll.user32
@@ -1189,7 +1194,7 @@ def set_transparent_titlebar_icon(window_title: str) -> bool:
     except Exception:
         return False
 
-def ensure_blank_icon_file() -> Optional[str]:
+
     """Create a transparent .ico file and return its path. Returns None on failure."""
     try:
         icons_dir = os.path.join(CONFIG_DIR, "_runtime")
@@ -1204,9 +1209,9 @@ def ensure_blank_icon_file() -> Optional[str]:
         return icon_path
     except Exception:
         return None
+    
 
-def set_titlebar_icon_from_file(window_title: str, ico_path: str) -> bool:
-    """Load an .ico file from disk and assign it to the window (small/big)."""
+
     try:
         user32 = ctypes.windll.user32
         hwnd = user32.FindWindowW(None, window_title)
@@ -1231,7 +1236,7 @@ def set_titlebar_icon_from_file(window_title: str, ico_path: str) -> bool:
     except Exception:
         return False
 
-def strip_system_menu_and_caption(window_title: str) -> bool:
+
     """Remove system menu and caption, eliminating icon area entirely (frameless title)."""
     try:
         user32 = ctypes.windll.user32
@@ -1292,7 +1297,7 @@ def main():
     print("API object:", api)
     print("API methods before window creation:", [method for method in dir(api) if not method.startswith('_')])
     window = webview.create_window(
-        'Recoil Control v3 - Beta',
+        '🍌 Bananna Scripts — Recoil Control v0.2 (Beta)',
         f'http://localhost:{port}/index.html', 
         js_api=api,
         width=910,
@@ -1335,7 +1340,7 @@ def main():
 
     def _apply_titlebar_style():
 
-        applied = set_titlebar_appearance('Recoil Control v3 - Beta', True, (15, 15, 16), (234, 234, 234), (58, 58, 58), 'mica', 'round')
+        applied = set_titlebar_appearance('Bananna_cheats ', True, (15, 15, 16), (234, 234, 234), (58, 58, 58), 'mica', 'round')
         if not applied:
             print('Titlebar customization not applied (OS/version may not support).')
 
@@ -1344,7 +1349,7 @@ def main():
             if not os.path.exists(icon_path):
                 print(f"Icon not found at {icon_path}")
                 return
-            if not set_titlebar_icon_from_file('Recoil Control v3 - Beta', icon_path):
+            if not set_titlebar_icon_from_file('Recoil Control v - Beta', icon_path):
                 print('Failed to set titlebar icon from file.')
 
         _apply_icon()
@@ -1354,34 +1359,6 @@ def main():
             pass
     window.events.loaded += _apply_titlebar_style
 
-    if api.recoil_controller.settings.show_about_on_startup:
-        def _check_for_updates_on_load():
-            try:
-                update_info = api.check_for_updates()
-                if update_info.get("update_available"):
-                    updater_path = os.path.join(get_base_path(), "update.exe")
-                    if os.path.exists(updater_path):
-                        current_exe = sys.executable
-                        subprocess.Popen([updater_path, current_exe])
-                        window.destroy()
-                        sys.exit()
-                    else:
-                        print("update.exe not found. Providing download link.")
-                        if api._window:
-                            latest_version = update_info["latest_version"]
-                            download_link = f"https://github.com/K1ngPT-X/R6-Recoil-Control/releases/download/v{latest_version}/R6-Recoil-Control.exe"
-                            message = f"Update available, but update.exe is missing. Please download it from: {download_link}"
-                            js_message = message.replace('"', '\"').replace("'", "\'" )
-                            api._window.evaluate_js(f'showMessage("{js_message}", "info");')
-
-                elif update_info.get("error"):
-                    if api._window:
-                        error_message = str(update_info.get("error")).replace('"', '"').replace("'", "'\'")
-                        api._window.evaluate_js(f'showMessage("Error checking for updates: {error_message}", "error");')
-            except Exception as e:
-                print(f"An error occurred during the update check: {e}")
-
-        window.events.loaded += _check_for_updates_on_load
 
     try:
         webview.start(gui='edgechromium', debug=False)
@@ -1391,3 +1368,21 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+import ctypes
+import time
+
+def remove_python_icon_from_hwnd(hwnd):
+    user32 = ctypes.windll.user32
+
+    GWL_STYLE = -16
+    WS_SYSMENU = 0x00080000
+
+    style = user32.GetWindowLongW(hwnd, GWL_STYLE)
+    user32.SetWindowLongW(hwnd, GWL_STYLE, style & ~WS_SYSMENU)
+
+    user32.SetWindowPos(
+        hwnd, 0, 0, 0, 0, 0,
+        0x0001 | 0x0002 | 0x0004 | 0x0020
+    )
+

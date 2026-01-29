@@ -1,12 +1,12 @@
-<!DOCTYPE html>
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recoil Control</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.0.0/css/flag-icons.min.css"/>
-    <link rel="stylesheet" href="style.css">
-</head>
+    <link rel="stylesheet" href="style.css"
+
 <body>
     <div class="app-layout">
         <nav class="sidebar">
@@ -73,7 +73,7 @@
                         <path d="M21 15a4 4 0 0 1-4 4H8l-4 4V7a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4z"></path>
                     </svg>
                 </span>
-                <span class="nav-text">RecoilAI</span>
+                
             </button>
             <button id="nav-settings-btn" class="nav-btn">
                 <span class="nav-icon" aria-hidden="true">
@@ -84,10 +84,12 @@
                 </span>
                 <span class="nav-text" data-i18n="settings">Settings</span>
             </button>
-            <div class="online-status-sidebar">Online: <span id="online-count">0</span></div>
+            <div class="sidebar-footer-info">
+                Made by Firenagle18  Online: <span id="online-count">0</span>
+             </div>   
             <div class="sidebar-footer">
                 <span class="footer-title">
-                    <span class="footer-name">Recoil Control</span>
+                    <span class="footer-name">Banana cheats</span>
                     <span class="footer-version">v3.0.0</span>
                 </span>
             </div>
@@ -200,60 +202,6 @@
 
             <main id="ai-chat-section" style="display: none;">
                 <div class="ai-chat-wrapper">
-                    <div class="chat-header">
-                        <h2>RecoilAI</h2>
-                        <div id="mpd-counter" class="mpd-counter" data-i18n-tooltip="messagesPerDay">
-                            MPD: <span id="mpd-count">0</span>/<span id="mpd-max">50</span>
-                        </div>
-                    </div>
-                    <div class="chat-container">
-                        <div class="chat-history" id="chat-history">
-                            <div class="welcome-message">
-                                <h3 data-i18n="welcomeToAIAssistant">Welcome to the RecoilAI!</h3>
-                                <p data-i18n="aiAssistantWelcomeBody">I can help you with any questions you have about the app. How can I help you today?</p>
-                            </div>
-                        </div>
-                        <div class="chat-input-area">
-                            <div class="input-with-dropdown-wrapper">
-                                <div id="custom-ai-model-select" class="custom-select">
-                                    <div class="select-selected">
-                                        <span>RecoilAI</span>
-                                        <svg class="select-arrow-svg" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
-                                    </div>
-                                    <div class="select-items select-hide">
-                                        <div data-value="recoil-ai" class="has-tooltip">
-                                            RecoilAI
-                                            <div class="model-tooltip">
-                                                <h4 data-i18n="recoilAiModelTitle">RecoilAI Model</h4>
-                                                <p data-i18n="recoilAiModelDesc">Um modelo de IA rápido e direto, ideal para perguntas e respostas rápidas.</p>
-                                                <hr>
-                                                <p><strong data-i18n="limit">Limite:</strong> 50 <span data-i18n="messagesPerDayText">mensagens por dia</span>.</p>
-                                            </div>
-                                        </div>
-                                        <div data-value="thinking" class="has-tooltip">
-                                            Thinking
-                                            <div class="model-tooltip">
-                                                <h4 data-i18n="thinkingModelTitle">Thinking Model</h4>
-                                                <p data-i18n="thinkingModelDesc">Um modelo de IA mais inteligente que pensa sobre a sua pergunta. Ideal para tarefas complexas que exigem análise e respostas detalhadas.</p>
-                                                <hr>
-                                                <p><strong data-i18n="limit">Limite:</strong> 5 <span data-i18n="messagesPerDayText">mensagens por dia</span>.</p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <input type="hidden" id="ai-model-select-value" value="recoil-ai">
-                                </div>
-                                <input type="text" id="chat-input" placeholder="Type your message here..." data-i18n="typeYourMessageHere">
-                            </div>
-                            <button id="send-chat-btn" class="btn btn-primary">
-                                <span class="send-icon">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <line x1="22" y1="2" x2="11" y2="13"></line>
-                                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                                    </svg>
-                                </span>
-                            </button>
-                        </div>
-                    </div>
                 </div>
             </main>
 
@@ -513,5 +461,7 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="script.js"></script>
+
+
 </body>
 </html>
